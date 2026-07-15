@@ -1,0 +1,58 @@
+dataset:
+  name: CHASEDB1
+  root: data/retinal_vascular/CHASEDB1
+  seed: 42
+  crop_size: 256
+  overlap: 0.25
+  image_mode: L
+  augment: true
+
+model:
+  dim: 64
+  dim_mult: [1, 2, 4, 8]
+  mask_channels: 1
+  input_img_channels: 1
+  self_condition: false
+  condition_mode: none
+  x0_mode: project
+  resnet_block_groups: 2
+
+train:
+  epochs: 301
+  batch_size: 1
+  learning_rate: 2.0e-5
+  weight_decay: 1.0e-6
+  adam_beta_1: 0.95
+  adam_beta_2: 0.999
+  adam_epsilon: 1.0e-8
+  gradient_accumulation_steps: 16
+  mixed_precision: fp16
+
+loss:
+  loss_alpha: 0.5
+  loss_beta: 0.5
+  loss_gamma: 1
+  meanflow_loss_weight: 1
+  seg_loss_weight: 1
+  use_scnp: false
+  scnp_dimensions: 2D
+  scnp_neighborhood_size: 3
+
+sampling:
+  sampling_steps: 1
+  inference_clamp: true
+  time_sampler: uniform
+  ratio_r_not_equal_t: 0
+
+save:
+  save_dir: output/CHASEDB1/loss_1_1
+  save_epoch: 200
+  save_every: 50
+  val_every: 50
+  load_model_from: null
+
+
+test:
+    checkpoint: output/CHASEDB1/loss_1_1/best_acc.pt
+    inference_dir: output/CHASEDB1/loss_1_1/best_acc
+    save_name: best_acc
